@@ -3170,7 +3170,7 @@
 						<node id="StatusList">
 							<children>
 								<node id="Status">
-									<attribute id="Object" type="FixedString" value="Projectile_LOW_Rolan_Fireball" />
+									<attribute id="Object" type="FixedString" value="LOW_ROLAN_MASTER" />
 								</node>
 							</children>
 						</node>
@@ -23236,7 +23236,7 @@
 				</node>
 				<node id="GameObjects">
 					<attribute id="MapKey" type="FixedString" value="f66d3389-d85c-4419-99ad-815408667d8a" />
-					<attribute id="Name" type="LSString" value="AER_GOB_GoblinSapper " />
+					<attribute id="Name" type="LSString" value="AER_GOB_GoblinSapper" />
 					<attribute id="LevelName" type="FixedString" value="" />
 					<attribute id="Type" type="FixedString" value="character" />
 					<attribute id="ParentTemplateId" type="FixedString" value="55b35e6f-67e5-47f9-824b-ebf20ecd2b4a" />

@@ -1367,11 +1367,21 @@ Ext.Osiris.RegisterListener("EnteredCombat", 2, "after", function(character, _)
 					Osi.SetInNarrativeCombat(spawn, narrativeCombatId, 1)
 					PersistentVars.currentlyRandomizedEnemyTable[character][5] = true
 					return false
+				elseif PersistentVars.currentlyRandomizedEnemyTable[character][5] then
+					local player, distance = Osi.GetClosestPlayer(spawn)
+					if (distance and player) then
+						if distance > 100 then
+							Osi.TeleportToPosition(spawn, PersistentVars.currentlyRandomizedEnemyTable[character][2], PersistentVars.currentlyRandomizedEnemyTable[character][3], PersistentVars.currentlyRandomizedEnemyTable[character][4], "", 0, 0, 0, 0, 1)
+						end
+					end
+					return false
 				else
 					return true
 				end
 			end)
-			return
+			if success and not mundane then
+				return
+			end
 		end
 		local player, distance = Osi.GetClosestPlayer(spawn)
 		if (distance and player) then

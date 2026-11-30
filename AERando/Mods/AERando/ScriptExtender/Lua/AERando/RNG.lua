@@ -228,6 +228,27 @@ end
 RNG:init(tonumber(MCM.Get("rando_seed")))
 
 local Hash = {}
+local orderList = {
+	zero = 0,
+	low = 1,
+	mid = 2,
+	high = 3,
+	ultra = 4,
+	epic = 5,
+	legendary = 6,
+	mythical = 7,
+	divine = 8,
+	avatar = 9,
+	Common = 0,
+	Uncommon = 1,
+	Rare = 2,
+	VeryRare = 3,
+	Legendary = 4,
+}
+
+local function nameSort(k1, k2)
+	return orderList[k1.name] < orderList[k2.name]
+end
 
 local function strip_uuid(uuid)
 	character_uuid = string.sub(uuid, -36)
@@ -255,7 +276,10 @@ function Hash:selectEnemy(UUID, difficultyTables)
 	
 	if #validTiers == 0 then
 		error("No valid tiers contain enemies. Did you disable the vanilla monster pool? It contains the majority of low and mid-tier enemies.")
+	else
+		table.sort(validTiers, nameSort)
 	end
+	
 	
 	local selectedTable = RNG:weighted_random(validTiers,"name","weight")()
 	local selectedList = difficultyTables[selectedTable].enemies
@@ -268,7 +292,12 @@ end
 
 function Hash:selectItemByTemplate(uuid, rarityTable)
 	local rand = RNG:getUniformFromUUID(strip_uuid(uuid))
-	local selectedRarity = RNG:weighted_random(rarityTable,"name","weight", strip_uuid(uuid))()
+	local sortedRarities = {}
+	for _, tier in pairs(rarityTable) do
+		table.insert(sortedRarities, tier)
+	end
+	table.sort(sortedRarities, nameSort)
+	local selectedRarity = RNG:weighted_random(sortedRarities,"name","weight", strip_uuid(uuid))()
 	local selectedList = rarityTable[selectedRarity]
 
 	local selectedItem = selectedList.items[math.floor(rand * #selectedList.items + 1)]
