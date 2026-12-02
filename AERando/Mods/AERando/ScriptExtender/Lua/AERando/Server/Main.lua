@@ -1307,7 +1307,13 @@ Ext.Osiris.RegisterListener("EnteredCombat", 2, "after", function(character, _)
 		return
 	end
 	
-	character_uuid = strip_uuid(character)
+	local character_uuid = strip_uuid(character)
+	local map = Osi.GetRegion(character)
+	
+	-- Don't randomize Voss in Act 1
+	if "2adce2df-0799-49dc-b867-ba7ca21e9aea" == character_uuid and map == C.Regions.Act1 then
+		return
+	end
 
 	if kethericFlag and character_uuid == "e9918f3e-5b87-40a3-a9bd-61545151573f" then
 		return
@@ -1343,7 +1349,6 @@ Ext.Osiris.RegisterListener("EnteredCombat", 2, "after", function(character, _)
 		end
 	end
 
-	local map = Osi.GetRegion(character)
 	local asylum = getAsylum(map)
 	
 	if PersistentVars.currentlyRandomizedEnemyTable[character] then
